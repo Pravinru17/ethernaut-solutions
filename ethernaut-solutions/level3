@@ -1,0 +1,50 @@
+# Ethernaut Level 3: Coin Flip
+
+## Objective
+
+Predict the outcome of the coin flip 10 times in a row.
+
+## Vulnerability
+
+The contract uses blockhash to generate randomness.
+
+Simplified logic:
+
+bool side = uint256(blockhash(block.number - 1)) / FACTOR == 1;
+
+This is insecure because:
+
+* blockhash is publicly available
+* every node can calculate the same value
+* attackers can predict the result
+
+## Attack Strategy
+
+1. Read the previous block hash.
+2. Use the same FACTOR value.
+3. Calculate the expected result.
+4. Call flip() with the predicted value.
+
+## Security Lesson
+
+Never use:
+
+* block.number
+* block.timestamp
+* blockhash
+
+as sources of secure randomness.
+
+Attackers can reproduce these calculations.
+
+## Recommended Alternatives
+
+* Chainlink VRF
+* Commit-Reveal Schemes
+* Verifiable Randomness Solutions
+
+## Key Takeaway
+
+Blockchain data is deterministic.
+
+If a contract can calculate a value, an attacker can calculate it too.
